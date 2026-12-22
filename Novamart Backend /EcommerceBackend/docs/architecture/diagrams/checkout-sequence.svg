@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="title desc">
+<title id="title">NovaMart checkout sequence</title><desc id="desc">Order validates price, reserves inventory, persists a pending order, creates a payment session, then receives a verified outcome.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#718096"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3973b9"/></marker><style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:24px;font-weight:700}.sub{font-size:13px;fill:#526078}.node{font-size:14px;font-weight:600}.small{font-size:12px;fill:#526078}.label{font-size:11px;fill:#526078}</style></defs><rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="32" y="38" class="title">Checkout sequence</text>
+<text x="32" y="60" class="sub">The browser redirect is not payment proof; Payment confirms through a verified webhook or provider reconciliation</text>
+<rect x="15" y="105" width="130" height="48" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="80.0" y="134.0" text-anchor="middle" class="node">Client</text>
+<path d="M80,153 L80,640" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<rect x="205" y="105" width="130" height="48" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="270.0" y="134.0" text-anchor="middle" class="node">Order</text>
+<path d="M270,153 L270,640" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<rect x="400" y="105" width="130" height="48" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="465.0" y="134.0" text-anchor="middle" class="node">Catalog</text>
+<path d="M465,153 L465,640" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<rect x="585" y="105" width="130" height="48" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="650.0" y="134.0" text-anchor="middle" class="node">Inventory</text>
+<path d="M650,153 L650,640" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<rect x="770" y="105" width="130" height="48" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="835.0" y="134.0" text-anchor="middle" class="node">Payment</text>
+<path d="M835,153 L835,640" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<rect x="985" y="105" width="130" height="48" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="1050.0" y="134.0" text-anchor="middle" class="node">Provider</text>
+<path d="M1050,153 L1050,640" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<path d="M80,190 L270,190" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="175.0" y="182" text-anchor="middle" class="label">checkout + idempotency key</text>
+<path d="M270,240 L465,240" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="367.5" y="232" text-anchor="middle" class="label">revalidate price</text>
+<path d="M270,290 L465,290" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="367.5" y="282" text-anchor="middle" class="label">price snapshot facts</text>
+<path d="M270,340 L650,340" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="460.0" y="332" text-anchor="middle" class="label">reserve quantities</text>
+<path d="M270,390 L650,390" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="460.0" y="382" text-anchor="middle" class="label">reservation ID + expiry</text>
+<path d="M270,440 L270,440" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="270.0" y="432" text-anchor="middle" class="label">persist pending order + saga</text>
+<path d="M270,490 L835,490" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="552.5" y="482" text-anchor="middle" class="label">create payment session</text>
+<path d="M835,535 L1050,535" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="942.5" y="527" text-anchor="middle" class="label">provider request (stable key)</text>
+<path d="M835,575 L1050,575" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="942.5" y="567" text-anchor="middle" class="label">session / ambiguous result</text>
+<path d="M835,610 L270,610" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text x="552.5" y="602" text-anchor="middle" class="label">payment outcome event</text>
+</svg>

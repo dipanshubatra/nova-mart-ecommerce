@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Daily Report - Nova Mart</title>
+    <style>
+        @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeUp   { from{opacity:0;transform:translateY( 20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes popIn    { from{opacity:0;transform:scale(0.7)}        to{opacity:1;transform:scale(1)}     }
+        @keyframes slideIn  { from{opacity:0;transform:translateX(-16px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes barGrow  { from{width:0%} to{width:var(--bar-w)}       }
+        @keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:0.5}         }
+
+        body { margin:0; padding:0; background:#0f0a2e; font-family:'Segoe UI',Arial,sans-serif; }
+
+        .wrapper { padding:32px 16px; }
+        .card    { max-width:620px; margin:auto; background:#1a1040; border-radius:28px; overflow:hidden; border:1px solid rgba(108,99,255,0.3); }
+
+        /* HEADER */
+        .hdr       { padding:48px 32px 36px; text-align:center; position:relative; overflow:hidden; background:#130d35; animation:fadeDown 0.6s ease both; }
+        .hdr-glow  { position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:300px; height:200px; background:radial-gradient(ellipse,rgba(108,99,255,0.35) 0%,transparent 70%); pointer-events:none; }
+        .hdr h1   { color:#fff; margin:0; font-size:34px; font-weight:800; letter-spacing:2px; position:relative; }
+        .hdr-sub  { color:rgba(255,255,255,0.5); margin:10px 0 0; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; position:relative; }
+        .hdr-date { display:inline-block; margin-top:18px; background:rgba(108,99,255,0.2); border:1px solid rgba(108,99,255,0.5); border-radius:99px; padding:7px 20px; color:#a5b4fc; font-size:13px; font-weight:700; letter-spacing:1px; position:relative; }
+
+        /* GREETING STRIP */
+        .greeting { padding:22px 28px; background:linear-gradient(90deg,rgba(108,99,255,0.12),rgba(79,70,229,0.04)); border-bottom:1px solid rgba(255,255,255,0.06); animation:fadeUp 0.5s 0.2s ease both; }
+        .greeting p { margin:0; color:rgba(255,255,255,0.65); font-size:14px; line-height:1.7; }
+        .greeting strong { color:#a5b4fc; }
+
+        /* STAT CARDS GRID */
+        .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; padding:24px 24px 0; animation:fadeUp 0.5s 0.3s ease both; }
+
+        .stat-card { border-radius:18px; padding:22px 20px; position:relative; overflow:hidden; }
+        .stat-card::before { content:''; position:absolute; top:-30px; right:-20px; width:80px; height:80px; border-radius:50%; opacity:0.15; }
+
+        .stat-card.revenue { background:linear-gradient(135deg,#1e1060,#2d1b7a); border:1px solid rgba(108,99,255,0.4); }
+        .stat-card.revenue::before { background:#6C63FF; }
+
+        .stat-card.orders  { background:linear-gradient(135deg,#0a2040,#0d3060); border:1px solid rgba(56,189,248,0.3); }
+        .stat-card.orders::before  { background:#38bdf8; }
+
+        .stat-card.users   { background:linear-gradient(135deg,#062018,#093528); border:1px solid rgba(52,211,153,0.3); }
+        .stat-card.users::before   { background:#34d399; }
+
+        .stat-card.cancelled { background:linear-gradient(135deg,#200a0a,#3d1010); border:1px solid rgba(248,113,113,0.3); }
+        .stat-card.cancelled::before { background:#f87171; }
+
+        .stat-icon  { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+        .stat-icon.purple { background:rgba(108,99,255,0.25); }
+        .stat-icon.blue   { background:rgba(56,189,248,0.2); }
+        .stat-icon.green  { background:rgba(52,211,153,0.2); }
+        .stat-icon.red    { background:rgba(248,113,113,0.2); }
+
+        .stat-label { color:rgba(255,255,255,0.45); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin:0 0 6px; }
+        .stat-value { font-size:30px; font-weight:800; margin:0; line-height:1; }
+        .stat-value.purple { color:#a5b4fc; }
+        .stat-value.blue   { color:#7dd3fc; }
+        .stat-value.green  { color:#6ee7b7; }
+        .stat-value.red    { color:#fca5a5; }
+        .stat-badge { display:inline-block; margin-top:10px; font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:99px; }
+        .badge-up   { background:rgba(52,211,153,0.15); color:#34d399; }
+        .badge-down { background:rgba(248,113,113,0.15); color:#f87171; }
+        .badge-neu  { background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.45); }
+
+        /* DIVIDER */
+        .divider { margin:24px 24px 0; border:none; border-top:1px solid rgba(255,255,255,0.07); }
+
+        /* PERFORMANCE BAR SECTION */
+        .perf-section { padding:24px 24px 0; animation:fadeUp 0.5s 0.45s ease both; }
+        .perf-title   { color:rgba(255,255,255,0.7); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin:0 0 18px; }
+
+        .perf-row        { margin-bottom:16px; }
+        .perf-row-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; }
+        .perf-name       { color:rgba(255,255,255,0.7); font-size:13px; font-weight:600; }
+        .perf-pct        { color:rgba(255,255,255,0.4); font-size:12px; }
+        .perf-track      { height:7px; background:rgba(255,255,255,0.07); border-radius:99px; overflow:hidden; }
+        .perf-bar        { height:100%; border-radius:99px; animation:barGrow 1s 0.6s ease both; width:var(--bar-w); }
+        .perf-bar.purple { background:linear-gradient(90deg,#6C63FF,#818cf8); }
+        .perf-bar.blue   { background:linear-gradient(90deg,#0ea5e9,#38bdf8); }
+        .perf-bar.green  { background:linear-gradient(90deg,#10b981,#34d399); }
+        .perf-bar.red    { background:linear-gradient(90deg,#ef4444,#f87171); }
+
+        /* QUICK INSIGHTS */
+        .insights      { padding:24px 24px 0; animation:fadeUp 0.5s 0.5s ease both; }
+        .insight-item  { display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+        .insight-item:last-child { border-bottom:none; }
+        .insight-dot   { width:8px; height:8px; border-radius:50%; margin-top:5px; flex-shrink:0; }
+        .insight-text  { color:rgba(255,255,255,0.6); font-size:13px; line-height:1.65; }
+        .insight-text strong { color:rgba(255,255,255,0.85); font-weight:600; }
+
+        /* FOOTER */
+        .footer      { padding:20px 24px; text-align:center; border-top:1px solid rgba(255,255,255,0.06); margin-top:24px; }
+        .footer p    { margin:0; color:rgba(255,255,255,0.2); font-size:11.5px; }
+        .footer-links { display:flex; justify-content:center; gap:20px; margin-top:8px; }
+        .footer-links a { color:rgba(255,255,255,0.2); font-size:11px; text-decoration:none; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="card">
+
+        <!-- HEADER -->
+        <div class="hdr">
+            <div class="hdr-glow"></div>
+            <h1>Nova Mart</h1>
+            <p class="hdr-sub">Admin &mdash; Daily Sales Intelligence</p>
+            <div class="hdr-date" th:text="${date}">2026-06-15</div>
+        </div>
+
+        <!-- GREETING -->
+        <div class="greeting">
+            <p>Good morning, <strong>Admin</strong>. Here is your full performance breakdown for <strong th:text="${date}">today</strong>. Review key metrics and insights below.</p>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-grid">
+
+            <!-- Revenue -->
+            <div class="stat-card revenue">
+                <div class="stat-icon purple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/>
+                    </svg>
+                </div>
+                <p class="stat-label">Total Revenue</p>
+                <p class="stat-value purple">
+                    <span style="font-size:16px;opacity:0.7;">&#8377;</span><span th:text="${#numbers.formatDecimal(revenue, 1, 2)}">0.00</span>
+                </p>
+                <span class="stat-badge badge-up">&#8593; Today</span>
+            </div>
+
+            <!-- Orders -->
+            <div class="stat-card orders">
+                <div class="stat-icon blue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                </div>
+                <p class="stat-label">Total Orders</p>
+                <p class="stat-value blue" th:text="${orders}">0</p>
+                <span class="stat-badge badge-neu">&#128666; Dispatched</span>
+            </div>
+
+            <!-- New Users -->
+            <div class="stat-card users">
+                <div class="stat-icon green">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <p class="stat-label">New Users</p>
+                <p class="stat-value green" th:text="${newUsers}">0</p>
+                <span class="stat-badge badge-up">&#43; Registered</span>
+            </div>
+
+            <!-- Cancelled -->
+            <div class="stat-card cancelled">
+                <div class="stat-icon red">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <p class="stat-label">Cancelled</p>
+                <p class="stat-value red" th:text="${cancelled}">0</p>
+                <span class="stat-badge badge-down">&#8595; Lost Orders</span>
+            </div>
+
+        </div>
+
+        <hr class="divider"/>
+
+        <!-- PERFORMANCE BARS -->
+        <div class="perf-section">
+            <p class="perf-title">Performance Snapshot</p>
+
+            <div class="perf-row">
+                <div class="perf-row-header">
+                    <span class="perf-name">Revenue Flow</span>
+                    <span class="perf-pct">100%</span>
+                </div>
+                <div class="perf-track"><div class="perf-bar purple" style="--bar-w:100%"></div></div>
+            </div>
+
+            <div class="perf-row">
+                <div class="perf-row-header">
+                    <span class="perf-name">Orders Fulfilled</span>
+                    <span class="perf-pct"
+                          th:text="${orders > 0 ? #numbers.formatDecimal(((orders - cancelled) * 100.0 / orders), 1, 0) + '%' : '0%'}">0%</span>
+                </div>
+                <div class="perf-track">
+                    <div class="perf-bar blue"
+                         th:style="${'--bar-w:' + (orders > 0 ? #numbers.formatDecimal(((orders - cancelled) * 100.0 / orders), 1, 0) : 0) + '%'}"></div>
+                </div>
+            </div>
+
+            <div class="perf-row">
+                <div class="perf-row-header">
+                    <span class="perf-name">User Acquisition</span>
+                    <span class="perf-pct"
+                          th:text="${orders > 0 ? #numbers.formatDecimal((newUsers * 100.0 / (orders > 0 ? orders : 1)), 1, 0) + '%' : '0%'}">0%</span>
+                </div>
+                <div class="perf-track">
+                    <div class="perf-bar green"
+                         th:style="${'--bar-w:' + (orders > 0 ? #numbers.formatDecimal((newUsers * 100.0 / orders), 1, 0) : 0) + '%'}"></div>
+                </div>
+            </div>
+
+            <div class="perf-row">
+                <div class="perf-row-header">
+                    <span class="perf-name">Cancellation Rate</span>
+                    <span class="perf-pct"
+                          th:text="${orders > 0 ? #numbers.formatDecimal((cancelled * 100.0 / orders), 1, 0) + '%' : '0%'}">0%</span>
+                </div>
+                <div class="perf-track">
+                    <div class="perf-bar red"
+                         th:style="${'--bar-w:' + (orders > 0 ? #numbers.formatDecimal((cancelled * 100.0 / orders), 1, 0) : 0) + '%'}"></div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider"/>
+
+        <!-- QUICK INSIGHTS -->
+        <div class="insights">
+            <p class="perf-title">Quick Insights</p>
+
+            <div class="insight-item">
+                <div class="insight-dot" style="background:#a5b4fc;"></div>
+                <p class="insight-text">
+                    Total revenue collected today is <strong th:text="'&#8377;' + ${#numbers.formatDecimal(revenue, 1, 2)}">&#8377;0.00</strong> across
+                    <strong th:text="${orders}">0</strong> orders.
+                    Average order value:
+                    <strong th:text="${orders > 0 ? '&#8377;' + #numbers.formatDecimal(revenue / orders, 1, 2) : 'N/A'}">N/A</strong>.
+                </p>
+            </div>
+
+            <div class="insight-item">
+                <div class="insight-dot" style="background:#6ee7b7;"></div>
+                <p class="insight-text">
+                    <strong th:text="${newUsers}">0</strong> new users registered today.
+                    Every new user represents a growing customer base for Nova Mart.
+                </p>
+            </div>
+
+            <div class="insight-item">
+                <div class="insight-dot" style="background:#f87171;"></div>
+                <p class="insight-text">
+                    <strong th:text="${cancelled}">0</strong> orders were cancelled.
+                    Fulfillment rate stands at
+                    <strong th:text="${orders > 0 ? #numbers.formatDecimal(((orders - cancelled) * 100.0 / orders), 1, 1) + '%' : 'N/A'}">N/A</strong> today.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>&copy; 2026 Nova Mart &mdash; Internal Report. Do not forward.</p>
+            <div class="footer-links">
+                <a href="#">Admin Panel</a>
+                <a href="#">Support</a>
+                <a href="#">Unsubscribe</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

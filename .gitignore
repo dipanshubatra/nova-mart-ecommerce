@@ -4,3 +4,15 @@
 **/.env.*
 !.env.example
 !**/.env.example
+
+# IDE and build output
+.idea/
+**/.idea/
+target/
+**/target/
+.metadata/
+**/.metadata/
+hs_err_pid*.log
+**/hs_err_pid*.log
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json

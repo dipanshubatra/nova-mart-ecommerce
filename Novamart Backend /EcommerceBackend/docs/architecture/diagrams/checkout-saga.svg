@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-labelledby="title desc">
+<title id="title">Checkout saga and compensating actions</title><desc id="desc">Order coordinates steps and recovery. Success confirms inventory; definitive failure releases it; ambiguous payment is reconciled.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#718096"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3973b9"/></marker><style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:24px;font-weight:700}.sub{font-size:13px;fill:#526078}.node{font-size:14px;font-weight:600}.small{font-size:12px;fill:#526078}.label{font-size:11px;fill:#526078}</style></defs><rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="32" y="38" class="title">Checkout Saga and compensation</text>
+<text x="32" y="60" class="sub">Compensation is an explicit business action, not a distributed rollback</text>
+<rect x="60" y="130" width="220" height="62" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="170.0" y="166.0" text-anchor="middle" class="node">Validate cart + price</text>
+<rect x="370" y="130" width="220" height="62" rx="12" fill="#e1f4e8" stroke="#398254" stroke-width="1.7"/>
+<text x="480.0" y="166.0" text-anchor="middle" class="node">Reserve inventory</text>
+<rect x="680" y="130" width="220" height="62" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="790.0" y="166.0" text-anchor="middle" class="node">Persist pending order</text>
+<rect x="680" y="265" width="220" height="62" rx="12" fill="#fff0d9" stroke="#b9791d" stroke-width="1.7"/>
+<text x="790.0" y="301.0" text-anchor="middle" class="node">Create payment session</text>
+<rect x="680" y="410" width="220" height="62" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="790.0" y="446.0" text-anchor="middle" class="node">Payment result?</text>
+<rect x="370" y="535" width="220" height="62" rx="12" fill="#e1f4e8" stroke="#398254" stroke-width="1.7"/>
+<text x="480.0" y="571.0" text-anchor="middle" class="node">Confirm order + stock</text>
+<rect x="60" y="410" width="220" height="62" rx="12" fill="#fde5e5" stroke="#b94a4a" stroke-width="1.7"/>
+<text x="170.0" y="446.0" text-anchor="middle" class="node">Release stock + fail order</text>
+<rect x="60" y="265" width="220" height="62" rx="12" fill="#fff0d9" stroke="#b9791d" stroke-width="1.7"/>
+<text x="170.0" y="301.0" text-anchor="middle" class="node">Keep pending; reconcile</text>
+<rect x="370" y="410" width="220" height="62" rx="12" fill="#fde5e5" stroke="#b94a4a" stroke-width="1.7"/>
+<text x="480.0" y="446.0" text-anchor="middle" class="node">Void/refund + recovery alert</text>
+<path d="M280,161 L370,161" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M590,161 L680,161" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M790,192 L790,265" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M790,327 L790,410" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680,441 L590,441" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="635.0" y="434.0" text-anchor="middle" class="label">unknown / timeout</text>
+<path d="M370,441 L280,441" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="325.0" y="434.0" text-anchor="middle" class="label">paid after expiry</text>
+<path d="M170,410 L170,327" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="170.0" y="361.5" text-anchor="middle" class="label">reconcile</text>
+<path d="M680,441 L590,566" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="635.0" y="496.5" text-anchor="middle" class="label">success + reservation active</text>
+<path d="M680,441 L280,441" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="480.0" y="434.0" text-anchor="middle" class="label">definitive failure</text>
+<text x="850" y="485" class="small">Late payment after reservation expiry:</text><text x="850" y="504" class="small">attempt policy-approved recovery or void/refund;</text><text x="850" y="523" class="small">never claim stock is available without confirmation.</text>
+</svg>

@@ -1,0 +1,27 @@
+# Transaction Boundary Review
+
+Static review only. Annotation presence is source-backed; exact rollback behavior depends on transaction manager, proxying, exception type, and DB configuration. External systems do not join a relational transaction.
+
+| Operation | Transaction start / DB work | External calls | Failure/partial-state and retry implications |
+|---|---|---|---|
+| Registration | AuthController and UserService registration paths carry transaction annotations; create User/Role/address/cart; tokens also use Redis | Redis token state and async Brevo email | DB work may roll back on runtime failure; Redis/email are not atomic with DB. Checked exception behavior/config not fully verified. Email failure is swallowed asynchronously; retry via resend only for verification. |
+| User profile update | Controller/service transaction; load user, optional address, password/profile changes | None in core update | DB transaction groups changes; concurrent profile edits have no version field. Retry may reapply values. |
+| Product update | ProductService method transaction; load/save Product and update cart prices/totals | No external call for basic update; cache evictions | DB write and cart updates share DB transaction under default manager. No optimistic lock; repeated or concurrent updates may overwrite. Cache interceptor behavior around rollback should be verified. |
+| Product image update | No visible service `@Transactional`; repository save has its own repository transaction | Upload to Cloudinary before DB save | Provider asset can exist if DB save fails; no compensation. Retry uploads another asset. |
+| Cart reservation add/update/remove | Class-level CartService transaction; mutate Product counter, CartItem, Cart total | None | DB changes grouped; read/check/write race remains. Retry semantics vary by method (duplicate add errors; same-value update can be convergent sequentially). |
+| Cart expiry cleanup | Class-level transactional scheduler method; select expired lines, update Product, delete CartItem, save Cart | None | Exception may roll back invocation; no per-item catch. Multi-instance overlap lacks distributed lock. |
+| Order creation | Class-level OrderService transaction; create Payment, Order, OrderItems; COD stock and cart cleanup | Email submission for COD | DB work is grouped; email async is outside completion semantics. Online order has no Cashfree call here. Repeated checkout can create another order. |
+| Payment session | Class-level PaymentService transaction; load order, update payment/order after provider response | Synchronous Cashfree HTTP request inside transaction | Provider may create a session before local save/commit failure. Checked transport exceptions may not trigger rollback by default. No explicit timeout/retry/idempotency. |
+| Payment success webhook | Class-level PaymentService transaction; update Payment, Product counters, Cart via CartService, Order | Async email request after state mutation | Webhook authenticity absent; transaction cannot stop concurrent duplicate processing. Cart cleanup errors are caught, so success may commit with cart line left. Email delivery separate. |
+| Payment failure webhook | Same service transaction; write Payment FAILED and Order PAYMENT_FAILED; leaves cart/reservation | None | State writes DB-only. Repeated/reordered statuses can alter state; concurrent event ordering is not atomic. |
+| Payment timeout | PaymentService class transaction; query batch; per-order catch; release reservations and update statuses | None | Exceptions caught inside outer transaction may mark it rollback-only or retain earlier changes depending on type/provider; runtime verification required. Scheduler catches outer errors. |
+| Donation session | Class-level DonationService transaction; save pending donation, then later provider IDs | Synchronous Cashfree HTTP inside transaction | Checked transport failure may commit pending row without provider IDs under defaults; provider success plus local failure can orphan session. No explicit timeout/idempotency. |
+| Donation webhook | Class-level DonationService transaction; lookup and update status | Incoming public webhook | No signature/event receipt. Any non-success maps to failed. Repeated events overwrite state. |
+| Email send | No DB transaction/outbox; async public methods call HTTP sender | Brevo HTTP API through RestTemplate | Exceptions caught/logged. Main DB transaction does not atomically enqueue email; no durable retry. |
+| Daily report | Scheduler method `@Transactional`; aggregate DB reads | Async email request | Query transaction and email delivery are independent. Caught failure has no replay/catch-up. |
+
+## Cross-system pattern
+
+The most consequential pattern is **DB transaction + external API + DB transaction**: Payment/Donation session creation calls Cashfree while a transaction is active, then persists response identifiers. The remote action cannot roll back with the DB. Product image update calls Cloudinary before saving its URL without an encompassing service transaction. Email is asynchronous and best-effort, not a transactional outbox. Redis OTP state similarly does not participate in JPA transactions.
+
+No code was modified. Database commit failure after external success, checked exception rollback behavior, cache eviction ordering, and caught per-item scheduler failures require runtime verification.

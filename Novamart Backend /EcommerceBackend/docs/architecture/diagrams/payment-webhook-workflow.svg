@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">Payment and webhook workflow</title><desc id="desc">Payment uses stable idempotency, verifies and deduplicates webhooks, commits state with outbox records, and reconciles ambiguous results.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#718096"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3973b9"/></marker><style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:24px;font-weight:700}.sub{font-size:13px;fill:#526078}.node{font-size:14px;font-weight:600}.small{font-size:12px;fill:#526078}.label{font-size:11px;fill:#526078}</style></defs><rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="32" y="38" class="title">Payment and webhook workflow</text>
+<text x="32" y="60" class="sub">Treat network timeouts as unknown outcomes; reconcile with the provider before retrying uncertain operations</text>
+<rect x="70" y="110" width="145" height="54" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="142.5" y="142.0" text-anchor="middle" class="node">Order</text>
+<rect x="300" y="110" width="145" height="54" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="372.5" y="142.0" text-anchor="middle" class="node">Payment</text>
+<rect x="530" y="110" width="145" height="54" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="602.5" y="142.0" text-anchor="middle" class="node">Provider</text>
+<rect x="760" y="110" width="145" height="54" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="832.5" y="142.0" text-anchor="middle" class="node">Outbox</text>
+<rect x="990" y="110" width="145" height="54" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="1062.5" y="142.0" text-anchor="middle" class="node">Kafka</text>
+<path d="M142,164 L142,475" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<path d="M372,164 L372,475" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<path d="M602,164 L602,475" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<path d="M832,164 L832,475" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<path d="M1062,164 L1062,475" stroke="#b9c4d3" stroke-dasharray="5 6"/>
+<path d="M142,205 L372,205" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="257.0" y="197" text-anchor="middle" class="label">create payment • stable key</text>
+<path d="M372,250 L602,250" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="487.0" y="242" text-anchor="middle" class="label">create / retrieve session</text>
+<path d="M602,295 L372,295" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="487.0" y="287" text-anchor="middle" class="label">session or timeout</text>
+<path d="M372,340 L602,340" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="487.0" y="332" text-anchor="middle" class="label">signed webhook • may repeat</text>
+<path d="M372,385 L372,385" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="372.0" y="377" text-anchor="middle" class="label">verify signature • dedupe • legal transition</text>
+<path d="M372,430 L832,430" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="602.0" y="422" text-anchor="middle" class="label">commit state + outbox</text>
+<path d="M832,465 L1062,465" stroke="#718096" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="947.0" y="457" text-anchor="middle" class="label">publish with retry</text>
+<text x="600" y="520" text-anchor="middle" class="small">Consumer inbox/idempotency protects against duplicate event delivery; scheduled reconciliation resolves stale pending/unknown attempts.</text>
+</svg>

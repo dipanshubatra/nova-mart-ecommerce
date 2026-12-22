@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+<title id="title">Inventory reservation lifecycle</title><desc id="desc">Availability becomes reserved, then exactly one of confirmed, released, or expired wins a conditional state transition.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#718096"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3973b9"/></marker><style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:24px;font-weight:700}.sub{font-size:13px;fill:#526078}.node{font-size:14px;font-weight:600}.small{font-size:12px;fill:#526078}.label{font-size:11px;fill:#526078}</style></defs><rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="32" y="38" class="title">Inventory reservation lifecycle</text>
+<text x="32" y="60" class="sub">Expiry worker and payment confirmation compete safely; only one terminal transition may win</text>
+<rect x="80" y="225" width="170" height="72" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="165.0" y="256.0" text-anchor="middle" class="node">Available</text>
+<text x="165.0" y="276.0" text-anchor="middle" class="small">quantity can be reserved</text>
+<rect x="400" y="225" width="170" height="72" rx="12" fill="#fff0d9" stroke="#b9791d" stroke-width="1.7"/>
+<text x="485.0" y="256.0" text-anchor="middle" class="node">Reserved</text>
+<text x="485.0" y="276.0" text-anchor="middle" class="small">reservation ID + expiry</text>
+<rect x="750" y="100" width="170" height="72" rx="12" fill="#e1f4e8" stroke="#398254" stroke-width="1.7"/>
+<text x="835.0" y="131.0" text-anchor="middle" class="node">Confirmed</text>
+<text x="835.0" y="151.0" text-anchor="middle" class="small">consume stock</text>
+<rect x="750" y="225" width="170" height="72" rx="12" fill="#ffffff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="835.0" y="256.0" text-anchor="middle" class="node">Released</text>
+<text x="835.0" y="276.0" text-anchor="middle" class="small">restore availability</text>
+<rect x="750" y="350" width="170" height="72" rx="12" fill="#fde5e5" stroke="#b94a4a" stroke-width="1.7"/>
+<text x="835.0" y="381.0" text-anchor="middle" class="node">Expired</text>
+<text x="835.0" y="401.0" text-anchor="middle" class="small">restore availability</text>
+<path d="M250,261 L400,261" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="325.0" y="254.0" text-anchor="middle" class="label">atomic reserve</text>
+<path d="M570,240 L750,136" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="660.0" y="181.0" text-anchor="middle" class="label">payment/order confirmed</text>
+<path d="M570,261 L750,261" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="660.0" y="254.0" text-anchor="middle" class="label">failure or cancel</text>
+<path d="M570,282 L750,386" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="660.0" y="327.0" text-anchor="middle" class="label">expiry wins race</text>
+<path d="M835,297 L180,297" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="507.5" y="290.0" text-anchor="middle" class="label">available again</text>
+<path d="M835,422 L180,422" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="507.5" y="415.0" text-anchor="middle" class="label">available again</text>
+<text x="500" y="470" text-anchor="middle" class="small">All commands are idempotent; repeated release/expiry cannot restore stock twice.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="title desc">
+<title id="title">NovaMart service dependencies</title><desc id="desc">Gateway routes to client-facing services. Order calls Catalog, Inventory, and Payment. Kafka distributes events to downstream consumers.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#718096"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3973b9"/></marker><style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:24px;font-weight:700}.sub{font-size:13px;fill:#526078}.node{font-size:14px;font-weight:600}.small{font-size:12px;fill:#526078}.label{font-size:11px;fill:#526078}</style></defs><rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="32" y="38" class="title">Service dependencies</text>
+<text x="32" y="60" class="sub">Solid arrows are synchronous calls; dashed arrows are asynchronous event flow</text>
+<rect x="60" y="275" width="170" height="70" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="145.0" y="315.0" text-anchor="middle" class="node">API Gateway</text>
+<rect x="340" y="100" width="165" height="65" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="422.5" y="137.5" text-anchor="middle" class="node">Identity</text>
+<path d="M230,310 L340,132" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="340" y="205" width="165" height="65" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="422.5" y="242.5" text-anchor="middle" class="node">Catalog</text>
+<path d="M230,310 L340,237" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="340" y="310" width="165" height="65" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="422.5" y="347.5" text-anchor="middle" class="node">Cart</text>
+<path d="M230,310 L340,342" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="340" y="415" width="165" height="65" rx="12" fill="#dcecff" stroke="#3973b9" stroke-width="1.7"/>
+<text x="422.5" y="452.5" text-anchor="middle" class="node">Order</text>
+<path d="M230,310 L340,447" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="640" y="180" width="175" height="68" rx="12" fill="#e1f4e8" stroke="#398254" stroke-width="1.7"/>
+<text x="727.5" y="219.0" text-anchor="middle" class="node">Inventory</text>
+<path d="M505,447 L640,214" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="572.5" y="323.5" text-anchor="middle" class="label">reserve / confirm</text>
+<rect x="640" y="335" width="175" height="68" rx="12" fill="#fff0d9" stroke="#b9791d" stroke-width="1.7"/>
+<text x="727.5" y="374.0" text-anchor="middle" class="node">Payment</text>
+<path d="M505,447 L640,369" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="572.5" y="401.0" text-anchor="middle" class="label">create session</text>
+<rect x="900" y="285" width="170" height="70" rx="12" fill="#fff0d9" stroke="#b9791d" stroke-width="1.7"/>
+<text x="985.0" y="325.0" text-anchor="middle" class="node">Payment provider</text>
+<path d="M815,369 L900,320" fill="none" stroke="#718096" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="857.5" y="337.5" text-anchor="middle" class="label">API / webhook</text>
+<rect x="340" y="535" width="165" height="60" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="422.5" y="570.0" text-anchor="middle" class="node">Domain outboxes</text>
+<path d="M422,480 L422,535" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="422.0" y="500.5" text-anchor="middle" class="label">persisted facts</text>
+<rect x="640" y="530" width="150" height="65" rx="12" fill="#eee7ff" stroke="#7656b5" stroke-width="1.7"/>
+<text x="715.0" y="567.5" text-anchor="middle" class="node">Kafka</text>
+<path d="M505,565 L640,565" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="845" y="530" width="120" height="65" rx="12" fill="#ffffff" stroke="#398254" stroke-width="1.7"/>
+<text x="905.0" y="567.5" text-anchor="middle" class="node">Analytics</text>
+<path d="M790,565 L845,565" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="990" y="530" width="120" height="65" rx="12" fill="#ffffff" stroke="#398254" stroke-width="1.7"/>
+<text x="1050.0" y="567.5" text-anchor="middle" class="node">Notifications</text>
+<path d="M790,565 L990,565" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+</svg>
